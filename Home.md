@@ -1,12 +1,16 @@
-Welcome to the Metatron documentation site!
+:+1::tada: Welcome to the Metatron documentation site! :tada::+1:
 
-Not sure where to start? Check out the [introduction](introduction) for an overview of Metatron and Metacontroller.
+## What is this?
 
-Interested in using Metatron to manage your Kubernetes resources? Check out the [user guide](user-guide).
+Feeling lost? Check out the [introduction](introduction) for a quick overview of Metatron and Metacontroller.
 
-Interested in contributing to Metatron? Check out the [developer guide](developer-guide).
+## Resources
 
-Feature requests and bug reports are welcome! Please file an issue on [GitHub](https://github.com/jgnagy/metatron/issues).
+Interested in **using Metatron** to manage your Kubernetes resources? Check out the [user guide](user-guide).
 
-Just want to get in touch? Reach out on our [GitHub discussion board](https://github.com/jgnagy/metatron/discussions)!
+Interested in **contributing** to Metatron? Check out the [developer guide](developer-guide).
+
+**Feature requests and bug reports** are welcome! Please file an issue on [GitHub](https://github.com/jgnagy/metatron/issues).
+
+Just want to **get in touch**? Reach out on our [GitHub discussion board](https://github.com/jgnagy/metatron/discussions)!
 
