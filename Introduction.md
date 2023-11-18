@@ -6,7 +6,7 @@ The intention is to make it as easy as possible to use Ruby to manage [custom re
 
 Your Ruby code doesn't have to have any _real_ knowledge of the Kubernetes environment in which it operates; Metacontroller takes care of all the Kubernetes interactions and Metatron handles providing the JSON interface. Just write a `sync` method that can receive and respond with the appropriate Hashes and you're on your way!
 
-Metatron is built to be usable quickly either in a small, simple Ruby project or embedded in a Rails application. It's also built to be extensible, so you can add your own custom functionality to the controllers you create.
+Metatron is built to be usable quickly either in a small, simple Ruby project or embedded in a Rails application (and everything in between). It's also built to be extensible, so you can add your own custom functionality to the controllers you create.
 
 [Overview of Metatron Components](Components)
 
