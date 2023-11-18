@@ -8,7 +8,7 @@ Your Ruby code doesn't have to have any _real_ knowledge of the Kubernetes envir
 
 Metatron is built to be usable quickly either in a small, simple Ruby project or embedded in a Rails application. It's also built to be extensible, so you can add your own custom functionality to the controllers you create.
 
-[Overview of Metatron Components](components.md)
+[Overview of Metatron Components](Components)
 
 ## What is Metacontroller?
 

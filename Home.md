@@ -2,7 +2,7 @@
 
 ## What is this?
 
-Feeling lost? Check out the [introduction](introduction) for a quick overview of Metatron and Metacontroller.
+Feeling lost? Check out the [introduction](Introduction) for a quick overview of Metatron and Metacontroller.
 
 ## Resources
 
