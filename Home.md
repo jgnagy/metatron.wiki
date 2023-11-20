@@ -6,9 +6,9 @@ Feeling lost? Check out the [introduction](Introduction) for a quick overview of
 
 ## Resources
 
-Interested in **using Metatron** to manage your Kubernetes resources? Check out the [user guide](user-guide).
+Interested in **using Metatron** to manage your Kubernetes resources? Check out the [user guide](User-Guide).
 
-Interested in **contributing** to Metatron? Check out the [developer guide](developer-guide).
+Interested in **contributing** to Metatron? Check out the [developer guide](Developer-Guide).
 
 **Feature requests and bug reports** are welcome! Please file an issue on [GitHub](https://github.com/jgnagy/metatron/issues).
 
