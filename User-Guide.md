@@ -133,6 +133,7 @@ We'll also need a `config.ru` file to instruct [`rack`][] how to route requests:
 
 # \ -s puma
 
+require "base64"
 require "metatron"
 require_relative "./lib/blog_controller/composite_controller"
 
@@ -141,9 +142,9 @@ use Rack::Deflater
 
 mappings = {
   # This one is built-in to Metatron and is useful for monitoring
-  "/ping" => Metatron::Controllers::Ping.new,
+  "/ping" => Metatron::Controllers::Ping,
   # We'll need to make this one
-  "/blogs" => BlogController::CompositeController.new
+  "/blogs" => BlogController::CompositeController
 }
 
 run Rack::URLMap.new(mappings)
@@ -152,7 +153,7 @@ run Rack::URLMap.new(mappings)
 Finally, before we start hacking on some actual Metatron-related code, we'll need a `Dockerfile` to create an image that we can deploy to Kubernetes:
 
 ```dockerfile
-FROM ruby:3.1
+FROM ruby:3.3
 
 RUN mkdir -p /app
 
@@ -183,9 +184,9 @@ module BlogController
     # This method needs to return a Hash which will be converted to JSON
     # It should have the keys "status" (a Hash) and "children" (an Array)
     def sync
-      # request_body is a convenient way to access the data provided by MetaController
-      parent = request_body["parent"]
-      existing_children = request_body["children"]
+      # params is a convenient way to access the data provided by MetaController
+      parent = params["parent"]
+      existing_children = params["children"]
       desired_children = []
 
       # first, let's create the DB and its service
@@ -196,7 +197,7 @@ module BlogController
       desired_children += construct_app_resources(parent, db_secret)
 
       # We might eventually want a mechanism to build status based on the world:
-      #   status = compare_children(request_body["children"], desired_children)
+      #   status = compare_children(params["children"], desired_children)
       status = {}
 
       { status:, children: desired_children }
