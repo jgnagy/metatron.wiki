@@ -8,7 +8,7 @@ Feeling lost? Check out the [introduction](Introduction) for a quick overview of
 
 Interested in **using Metatron** to manage your Kubernetes resources? Check out the [user guide](User-Guide).
 
-Interested in **contributing** to Metatron? Check out the [developer guide](Developer-Guide).
+Interested in **contributing** to Metatron? Check out the [contributing guide](https://github.com/jgnagy/metatron/blob/main/CONTRIBUTING.md) and the [agent notes](https://github.com/jgnagy/metatron/blob/main/AGENTS.md).
 
 **Feature requests and bug reports** are welcome! Please file an issue on [GitHub](https://github.com/jgnagy/metatron/issues).
 

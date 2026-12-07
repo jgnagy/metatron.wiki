@@ -355,3 +355,32 @@ $ kubectl -n blog-test apply -f test-blog.yaml
 ```
 
 You should be able to inspect the pods, services, etc. in the `blog-test` namespace and see your resources running!
+
+## Validation
+
+Metatron validates rendered resources for migrated templates. Validation is on by default. A manifest that violates a template's rules raises an error that inherits from `ArgumentError` (for example, `Metatron::Versioning::InvalidParameterError`) at render time.
+
+Validation currently applies to migrated templates only. Migrated templates declare their supported API versions and parameter rules next to their render code, and the version registry is the runtime source of truth.
+
+Disable validation when you need to render a manifest that the rules reject:
+
+```ruby
+# One render
+deployment.render(validate: false)
+
+# One template class and its subclasses
+Metatron::Templates::Deployment.validate = false
+
+# Every migrated template
+Metatron::Template.validate = false
+```
+
+A class without its own setting follows the nearest ancestor that defines one. `render(validate: true)` forces validation for a single call even when the class-level setting is off, and `render(validate: nil)` follows the class setting. `validate!` is always an explicit request and always validates.
+
+Because the default is strict, this is a breaking change for any manifest that was previously rendered while invalid.
+
+## Supported Resources and API Versions
+
+Metatron ships one template per supported Kubernetes kind. [Components](Components#supported-resources-and-api-versions) lists every template and the `apiVersion` it targets.
+
+Versioning is being added incrementally ([issue #30](https://github.com/jgnagy/metatron/issues/30)). `Deployment` is the first migrated template (`apps/v1`); other templates still render their built-in version. The registry and per-version validation are ready for the next resource.
